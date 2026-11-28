@@ -1,24 +1,10 @@
-// =====================================================
-//  El cofre de los Cuentos - script.js
-//  1. Carga los cuentos desde cuentos.json y crea las tarjetas
-//  2. (sin filtro por edad: por ahora hay un solo video)
-//  3. Muestra los videos en una ventana emergente
-//  4. Valida y envía el formulario sin salir de la página
-//  5. Tienda: carga los libros para pintar desde productos.json
-//  6. Carrito: agregar, editar cantidades, eliminar y total
-//     (se guarda en localStorage para no perderlo al recargar)
-//  7. Compra simulada
-// =====================================================
 
 const lista = document.getElementById("lista-cuentos");
 const modal = document.getElementById("modal-video");
 const modalTitulo = document.getElementById("modal-titulo");
 const modalVideo = modal.querySelector(".modal-video");
 
-let cuentos = []; // acá guardamos los cuentos que vienen del JSON
-
-
-// ---------- 1. Cargar los cuentos ----------
+let cuentos = []; 
 
 async function cargarCuentos() {
   try {
@@ -32,9 +18,7 @@ async function cargarCuentos() {
   }
 }
 
-// Crea el HTML de una tarjeta a partir de un objeto cuento
 function crearTarjeta(cuento) {
-  // Si tiene video, botón para verlo; si no, cartel de "Próximamente"
   const boton = cuento.videoId
     ? `<button type="button" class="btn btn-sm" data-video="${cuento.videoId}" data-inicio="${cuento.inicio || 0}" data-titulo="${cuento.titulo}">▶ Ver cuento</button>`
     : `<span class="proximamente">🌟 Próximamente</span>`;
@@ -54,17 +38,11 @@ function mostrarCuentos(listaDeCuentos) {
 }
 
 
-// ---------- 3. Ventana de video ----------
-// Usamos "delegación de eventos": escuchamos los clics en todo el documento
-// y vemos si el clic fue en algo con data-video. Así funciona también
-// con las tarjetas que se crean después con JavaScript.
-
 document.addEventListener("click", (evento) => {
   const elemento = evento.target.closest("[data-video]");
   if (elemento) abrirVideo(elemento.dataset.video, elemento.dataset.titulo, elemento.dataset.inicio);
 });
 
-// "inicio" es opcional: el segundo desde el que arranca el video
 function abrirVideo(videoId, titulo, inicio = 0) {
   modalTitulo.textContent = titulo;
   modalVideo.innerHTML = `
@@ -81,27 +59,21 @@ function cerrarVideo() {
   modal.close();
 }
 
-// Al cerrar (con la X, con Escape o clic afuera) borramos el iframe
-// para que el video deje de sonar.
 modal.addEventListener("close", () => {
   modalVideo.innerHTML = "";
 });
 
 modal.querySelector(".modal-cerrar").addEventListener("click", cerrarVideo);
 
-// Clic en el fondo oscuro (fuera del contenido) también cierra
+
 modal.addEventListener("click", (evento) => {
   if (evento.target === modal) cerrarVideo();
 });
 
 
-// ---------- 4. Formulario de contacto ----------
-
 const form = document.getElementById("form-contacto");
 const estado = document.getElementById("form-estado");
 
-// Reglas de validación: cada campo tiene su función que devuelve
-// un mensaje de error, o "" si está todo bien.
 const reglas = {
   nombre: (valor) =>
     valor.trim().length < 2 ? "Contanos tu nombre (al menos 2 letras)." : "",
@@ -113,8 +85,6 @@ const reglas = {
     valor.trim().length < 10 ? "Escribí un mensaje de al menos 10 caracteres." : "",
 };
 
-// Sirve para el formulario de contacto y para el de la compra:
-// el texto de error se busca por el aria-describedby de cada campo.
 function validarCampo(campo) {
   const mensajeError = reglas[campo.name](campo.value);
   const textoError = document.getElementById(campo.getAttribute("aria-describedby"));
@@ -124,17 +94,15 @@ function validarCampo(campo) {
   return mensajeError === "";
 }
 
-// Validamos cada campo cuando la persona sale de él
 form.querySelectorAll("input, textarea").forEach((campo) => {
   campo.addEventListener("blur", () => validarCampo(campo));
-  // y si ya tenía error, lo revisamos mientras escribe
   campo.addEventListener("input", () => {
     if (campo.classList.contains("invalido")) validarCampo(campo);
   });
 });
 
 form.addEventListener("submit", async (evento) => {
-  evento.preventDefault(); // evitamos que el navegador cambie de página
+  evento.preventDefault();
 
   const campos = [...form.querySelectorAll("input, textarea")];
   const todoBien = campos.map(validarCampo).every(Boolean);
@@ -171,24 +139,19 @@ form.addEventListener("submit", async (evento) => {
 });
 
 
-// ---------- 5. Tienda de libros para pintar ----------
-
 const listaProductos = document.getElementById("lista-productos");
-const CLAVE_CARRITO = "cofre-carrito"; // nombre con el que se guarda en localStorage
-
-// Muestra los precios como en Argentina: $ 3.500
+const CLAVE_CARRITO = "cofre-carrito"; 
 const formatoPrecio = new Intl.NumberFormat("es-AR", {
   style: "currency",
   currency: "ARS",
   maximumFractionDigits: 0,
 });
 
-// Si el precio es 0 mostramos "Gratis" en lugar de "$ 0"
 function mostrarPrecio(precio) {
   return precio === 0 ? "Gratis" : formatoPrecio.format(precio);
 }
 
-let productos = []; // los libros que vienen de productos.json
+let productos = []; 
 
 async function cargarProductos() {
   try {
@@ -204,12 +167,9 @@ async function cargarProductos() {
 }
 
 function crearTarjetaProducto(producto) {
-  // Si todavía no tiene portada, mostramos un recuadro con una estrella
   const portada = producto.imagen
     ? `<img class="producto-img" src="${producto.imagen}" alt="Portada del libro para pintar ${producto.titulo}" width="300" height="300" loading="lazy">`
     : `<div class="producto-img producto-sin-portada" aria-hidden="true">🌟</div>`;
-
-  // Los libros "proximamente" se muestran, pero no se pueden comprar
   const pie = producto.proximamente
     ? `<span class="proximamente">🌟 Próximamente</span>`
     : `<p class="precio">${mostrarPrecio(producto.precio)}</p>
@@ -226,15 +186,12 @@ function crearTarjetaProducto(producto) {
   `;
 }
 
-// Delegación de eventos: los botones se crean después, así que
-// escuchamos los clics en el contenedor de las tarjetas.
 listaProductos.addEventListener("click", (evento) => {
   const boton = evento.target.closest("[data-agregar]");
   if (boton) agregarAlCarrito(Number(boton.dataset.agregar));
 });
 
 
-// ---------- 6. Carrito ----------
 
 const btnCarrito = document.getElementById("btn-carrito");
 const contador = document.getElementById("contador-carrito");
@@ -247,14 +204,13 @@ const btnVaciar = document.getElementById("btn-vaciar");
 const btnComprar = document.getElementById("btn-comprar");
 const aviso = document.getElementById("aviso");
 
-// Cada ítem del carrito: { id, titulo, precio, imagen, cantidad }
 let carrito = leerCarrito();
 
 function leerCarrito() {
   try {
     return JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
   } catch {
-    return []; // si el navegador bloquea localStorage, arrancamos vacío
+    return [];
   }
 }
 
@@ -262,7 +218,6 @@ function guardarCarrito() {
   try {
     localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
   } catch {
-    // sin localStorage el carrito igual funciona mientras la página esté abierta
   }
 }
 
@@ -286,15 +241,11 @@ function agregarAlCarrito(id) {
   actualizarCarrito();
   mostrarAviso(`"${producto.titulo}" se agregó al carrito 🖍️`);
 
-  // Pequeño salto del contador para que se note el cambio
   contador.classList.remove("salto");
-  void contador.offsetWidth; // reinicia la animación
+  void contador.offsetWidth;
   contador.classList.add("salto");
 }
 
-// El carrito guardado en localStorage puede tener datos viejos (precio,
-// imagen o título). Cuando llegan los productos, los actualizamos y
-// quitamos los libros que ya no existen.
 function sincronizarCarrito() {
   carrito = carrito
     .map((item) => {
@@ -333,7 +284,6 @@ function calcularTotal() {
   return carrito.reduce((total, item) => total + item.precio * item.cantidad, 0);
 }
 
-// Guarda y vuelve a dibujar todo lo que depende del carrito
 function actualizarCarrito() {
   guardarCarrito();
   mostrarCarrito();
@@ -342,14 +292,12 @@ function actualizarCarrito() {
 function mostrarCarrito() {
   const cantidadTotal = carrito.reduce((suma, item) => suma + item.cantidad, 0);
 
-  // Contador del menú
   contador.textContent = cantidadTotal;
   btnCarrito.setAttribute(
     "aria-label",
     `Abrir carrito: ${cantidadTotal} ${cantidadTotal === 1 ? "producto" : "productos"}`
   );
 
-  // Lista de productos
   listaCarrito.innerHTML = carrito
     .map(
       (item) => `
@@ -372,7 +320,6 @@ function mostrarCarrito() {
     )
     .join("");
 
-  // Total y estado de los botones
   const vacio = carrito.length === 0;
   carritoVacio.hidden = !vacio;
   totalCarrito.textContent = formatoPrecio.format(calcularTotal());
@@ -380,7 +327,6 @@ function mostrarCarrito() {
   btnComprar.disabled = vacio;
 }
 
-// Botones −, + y Eliminar (otra vez delegación de eventos)
 listaCarrito.addEventListener("click", (evento) => {
   const boton = evento.target.closest("[data-accion]");
   if (!boton) return;
@@ -391,8 +337,6 @@ listaCarrito.addEventListener("click", (evento) => {
   if (accion === "restar") cambiarCantidad(id, -1);
   if (accion === "eliminar") eliminarDelCarrito(id);
 
-  // La lista se redibujó: devolvemos el foco al mismo botón
-  // para que quien usa teclado no se pierda.
   const mismoBoton = listaCarrito.querySelector(
     `[data-accion="${accion}"][data-id="${id}"]`
   );
@@ -406,14 +350,12 @@ btnVaciar.addEventListener("click", () => {
   mostrarAviso("El carrito quedó vacío");
 });
 
-// Abrir y cerrar la ventana del carrito
 btnCarrito.addEventListener("click", () => dialogCarrito.showModal());
 btnCerrarCarrito.addEventListener("click", () => dialogCarrito.close());
 dialogCarrito.addEventListener("click", (evento) => {
-  if (evento.target === dialogCarrito) dialogCarrito.close(); // clic en el fondo
+  if (evento.target === dialogCarrito) dialogCarrito.close();
 });
 
-// Avisos cortos que aparecen abajo de la pantalla
 let temporizadorAviso;
 function mostrarAviso(texto) {
   aviso.textContent = texto;
@@ -423,7 +365,6 @@ function mostrarAviso(texto) {
 }
 
 
-// ---------- 7. Compra simulada ----------
 
 const vistaCarrito = document.getElementById("vista-carrito");
 const formCompra = document.getElementById("form-compra");
@@ -431,7 +372,6 @@ const totalCompra = document.getElementById("compra-total");
 const vistaGracias = document.getElementById("vista-gracias");
 const textoGracias = document.getElementById("gracias-texto");
 
-// Muestra uno de los 3 pasos: "carrito", "compra" o "gracias"
 function mostrarPaso(paso) {
   vistaCarrito.hidden = paso !== "carrito";
   formCompra.hidden = paso !== "compra";
@@ -450,7 +390,6 @@ document.getElementById("btn-volver").addEventListener("click", () => {
 });
 
 formCompra.querySelectorAll("input").forEach((campo) => {
-  // solo avisamos al salir del campo si ya escribió algo
   campo.addEventListener("blur", () => {
     if (campo.value.trim()) validarCampo(campo);
   });
@@ -473,13 +412,11 @@ formCompra.addEventListener("submit", (evento) => {
   const email = formCompra.email.value.trim();
   const total = formatoPrecio.format(calcularTotal());
 
-  // Antes de vaciar el carrito, buscamos qué libros comprados ya tienen
-  // su PDF cargado en productos.json (campo "archivo")
   const descargables = carrito
     .map((item) => productos.find((p) => p.id === item.id))
     .filter((producto) => producto && producto.archivo);
 
-  // Compra simulada: no se cobra nada, solo vaciamos el carrito
+  
   carrito = [];
   actualizarCarrito();
   formCompra.reset();
@@ -502,7 +439,6 @@ formCompra.addEventListener("submit", (evento) => {
 
 document.getElementById("btn-seguir").addEventListener("click", () => dialogCarrito.close());
 
-// Al cerrar el carrito, la próxima vez vuelve a abrir en el paso 1
 dialogCarrito.addEventListener("close", () => {
   mostrarPaso("carrito");
   formCompra.querySelectorAll("input").forEach((campo) => {
@@ -513,7 +449,6 @@ dialogCarrito.addEventListener("close", () => {
 });
 
 
-// ¡Arrancamos!
 cargarCuentos();
 cargarProductos();
-mostrarCarrito(); // dibuja el carrito guardado en localStorage
+mostrarCarrito(); 

@@ -8,7 +8,6 @@
   <meta name="author" content="Elena Rocio Caceres">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#14103a">
-  <!-- Open Graph: cómo se ve el link al compartirlo en WhatsApp o redes -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="El cofre de los Cuentos">
@@ -21,7 +20,6 @@
 </head>
 <body>
 
-  <!-- Para quien navega con teclado: salta directo al contenido -->
   <a href="#contenido" class="saltar">Saltar al contenido</a>
 
   <header id="inicio">
@@ -93,7 +91,6 @@
       <h2>✨ Nuestros cuentos</h2>
       <p class="intro">Abrí el cofre y elegí tu historia favorita.</p>
 
-      <!-- Las tarjetas se generan con JavaScript a partir de cuentos.json -->
       <div class="cards" id="lista-cuentos" aria-live="polite">
         <p class="cargando">Abriendo el cofre...</p>
       </div>
@@ -107,7 +104,6 @@
       </div>
     </section>
 
-    <!-- Ventana emergente para ver los videos sin salir de la página -->
     <dialog id="modal-video" aria-labelledby="modal-titulo">
       <div class="modal-cabecera">
         <h3 id="modal-titulo">Cuento</h3>
@@ -120,20 +116,17 @@
       <h2 id="tienda-titulo">🖍️ Libros para pintar</h2>
       <p class="intro">Los personajes de los cuentos, listos para colorear. Descargás el PDF, lo imprimís en casa y pintás las veces que quieras.</p>
 
-      <!-- Las tarjetas se generan con JavaScript a partir de productos.json -->
       <div class="cards" id="lista-productos" aria-live="polite">
         <p class="cargando">Buscando los libros...</p>
       </div>
     </section>
 
-    <!-- Carrito de compras: ventana emergente -->
     <dialog id="carrito" class="carrito" aria-labelledby="carrito-titulo">
       <div class="carrito-cabecera">
         <h2 id="carrito-titulo">🛒 Tu carrito</h2>
         <button type="button" class="carrito-cerrar" id="carrito-cerrar" aria-label="Cerrar carrito">✕</button>
       </div>
 
-      <!-- Paso 1: lista de productos -->
       <div id="vista-carrito">
         <p class="carrito-vacio" id="carrito-vacio">Tu carrito está vacío. ¡Elegí un libro para pintar! 🖍️</p>
         <ul class="carrito-items" id="carrito-items"></ul>
@@ -144,7 +137,6 @@
         </div>
       </div>
 
-      <!-- Paso 2: datos para recibir los PDF -->
       <form id="form-compra" class="form-compra" novalidate hidden>
         <p>Completá tus datos y te enviamos los PDF por correo.</p>
 
@@ -163,18 +155,15 @@
         </div>
       </form>
 
-      <!-- Paso 3: compra simulada -->
       <div id="vista-gracias" class="vista-gracias" hidden>
         <p class="gracias-icono" aria-hidden="true">🎉</p>
         <h3>¡Gracias por tu compra!</h3>
         <p id="gracias-texto"></p>
-        <!-- Botones para descargar los libros que ya tienen su PDF -->
         <ul id="gracias-descargas" class="gracias-descargas"></ul>
         <button type="button" class="btn btn-sm" id="btn-seguir">Seguir mirando</button>
       </div>
     </dialog>
 
-    <!-- Avisos cortos ("Se agregó al carrito") -->
     <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
 
     <section id="resenas">
@@ -203,7 +192,6 @@
       <h2>📬 Escribinos</h2>
       <p class="intro">¿Querés sugerir un cuento o hacer una consulta? ¡Te leemos!</p>
 
-      <!-- novalidate: la validación la hace script.js con mensajes propios -->
       <form id="form-contacto" action="https://formspree.io/f/xjywdokv" method="POST" novalidate>
         <label for="nombre">Nombre</label>
         <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required aria-describedby="error-nombre">
