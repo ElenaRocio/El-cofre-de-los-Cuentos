@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="El cofre de los Cuentos: cuentos infantiles para dormir en YouTube y libros para pintar en PDF para imprimir en casa.">
+  <meta name="keywords" content="cuentos infantiles, cuentos para dormir, libros para pintar, dibujos para colorear PDF, YouTube infantil">
+  <meta name="author" content="Elena Rocio Caceres">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#14103a">
+  <!-- Open Graph: cómo se ve el link al compartirlo en WhatsApp o redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="El cofre de los Cuentos">
+  <meta property="og:description" content="Cuentos que hacen brillar grandes sueños y libros para pintar en PDF.">
+  <meta property="og:url" content="https://elenarocio.github.io/el-cofre-de-los-cuentos/">
+  <meta property="og:image" content="https://elenarocio.github.io/el-cofre-de-los-cuentos/img/banner.png">
+  <title>El cofre de los Cuentos | Cuentos infantiles y libros para pintar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Para quien navega con teclado: salta directo al contenido -->
+  <a href="#contenido" class="saltar">Saltar al contenido</a>
+
+  <header id="inicio">
+    <nav aria-label="Navegación principal">
+      <a href="#inicio" class="logo">
+        <img src="img/logo.png" alt="" width="56" height="56">
+        El cofre de los Cuentos
+      </a>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#personajes">Personajes</a></li>
+        <li><a href="#cuentos">Cuentos</a></li>
+        <li><a href="#tienda">Tienda</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <button type="button" class="btn-carrito" id="btn-carrito" aria-label="Abrir carrito: 0 productos" aria-haspopup="dialog">
+        🛒 <span class="contador" id="contador-carrito" aria-hidden="true">0</span>
+      </button>
+    </nav>
+
+    <div class="hero">
+      <h1>Cuentos que hacen brillar grandes sueños</h1>
+      <p>Un canal de YouTube con historias mágicas para leer, escuchar e imaginar antes de dormir.</p>
+      <a href="#cuentos" class="btn">Descubrir los cuentos</a>
+      <img
+        class="banner"
+        src="img/banner.png"
+        alt="Dos niños leyendo un libro bajo un cielo estrellado junto a un cofre mágico lleno de cuentos">
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section id="personajes" aria-labelledby="personajes-titulo">
+      <h2 id="personajes-titulo">🌟 Conocé a Luna y Tomi</h2>
+      <p class="intro">Dos hermanitos que viven grandes aventuras cada vez que se abre el cofre de los cuentos.</p>
+
+      <img
+        class="personajes-juntos"
+        src="img/luna_y_tomi.png"
+        alt="Luna y Tomi en pijama, acostados frente a un libro mágico que brilla, con una estrellita y un conejo de peluche"
+        width="1672" height="941" loading="lazy">
+
+      <div class="personajes">
+        <figure class="personaje">
+          <a href="img/Luna.png" target="_blank" rel="noopener">
+            <img src="img/Luna.png" alt="Ficha de Luna: 8 años, imaginativa, cariñosa, aventurera y ama los cuentos" width="1122" height="1402" loading="lazy">
+          </a>
+          <figcaption>
+            <h3>Luna</h3>
+            <p>8 años · Soñadora, cariñosa y aventurera. Cree que cada historia es una puerta a un mundo increíble.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="personaje">
+          <a href="img/Tomi.png" target="_blank" rel="noopener">
+            <img src="img/Tomi.png" alt="Ficha de Tomi: 2 años, curioso, juguetón, tierno y ama su peluche" width="1122" height="1402" loading="lazy">
+          </a>
+          <figcaption>
+            <h3>Tomi</h3>
+            <p>2 años · Curioso y juguetón. Pequeño explorador de grandes historias, siempre con su conejito.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="cuentos">
+      <h2>✨ Nuestros cuentos</h2>
+      <p class="intro">Abrí el cofre y elegí tu historia favorita.</p>
+
+      <!-- Las tarjetas se generan con JavaScript a partir de cuentos.json -->
+      <div class="cards" id="lista-cuentos" aria-live="polite">
+        <p class="cargando">Abriendo el cofre...</p>
+      </div>
+
+      <div class="video">
+        <h3>🎬 Mirá un cuento ahora</h3>
+        <button type="button" class="video-link" data-video="m_uhym77cZE" data-inicio="33" data-titulo="La Estrella">
+          <img src="https://img.youtube.com/vi/m_uhym77cZE/hqdefault.jpg" alt="Ver el cuento La Estrella" loading="lazy">
+          <span class="play" aria-hidden="true">▶</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Ventana emergente para ver los videos sin salir de la página -->
+    <dialog id="modal-video" aria-labelledby="modal-titulo">
+      <div class="modal-cabecera">
+        <h3 id="modal-titulo">Cuento</h3>
+        <button type="button" class="modal-cerrar" aria-label="Cerrar video">✕</button>
+      </div>
+      <div class="modal-video"></div>
+    </dialog>
+
+    <section id="tienda" aria-labelledby="tienda-titulo">
+      <h2 id="tienda-titulo">🖍️ Libros para pintar</h2>
+      <p class="intro">Los personajes de los cuentos, listos para colorear. Descargás el PDF, lo imprimís en casa y pintás las veces que quieras.</p>
+
+      <!-- Las tarjetas se generan con JavaScript a partir de productos.json -->
+      <div class="cards" id="lista-productos" aria-live="polite">
+        <p class="cargando">Buscando los libros...</p>
+      </div>
+    </section>
+
+    <!-- Carrito de compras: ventana emergente -->
+    <dialog id="carrito" class="carrito" aria-labelledby="carrito-titulo">
+      <div class="carrito-cabecera">
+        <h2 id="carrito-titulo">🛒 Tu carrito</h2>
+        <button type="button" class="carrito-cerrar" id="carrito-cerrar" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <!-- Paso 1: lista de productos -->
+      <div id="vista-carrito">
+        <p class="carrito-vacio" id="carrito-vacio">Tu carrito está vacío. ¡Elegí un libro para pintar! 🖍️</p>
+        <ul class="carrito-items" id="carrito-items"></ul>
+        <p class="carrito-total">Total <strong id="carrito-total">$ 0</strong></p>
+        <div class="carrito-acciones">
+          <button type="button" class="btn btn-sm btn-secundario" id="btn-vaciar">Vaciar carrito</button>
+          <button type="button" class="btn btn-sm" id="btn-comprar">Finalizar compra</button>
+        </div>
+      </div>
+
+      <!-- Paso 2: datos para recibir los PDF -->
+      <form id="form-compra" class="form-compra" novalidate hidden>
+        <p>Completá tus datos y te enviamos los PDF por correo.</p>
+
+        <label for="compra-nombre">Nombre</label>
+        <input type="text" id="compra-nombre" name="nombre" autocomplete="name" required aria-describedby="error-compra-nombre">
+        <small class="error" id="error-compra-nombre"></small>
+
+        <label for="compra-email">Correo electrónico</label>
+        <input type="email" id="compra-email" name="email" autocomplete="email" required aria-describedby="error-compra-email">
+        <small class="error" id="error-compra-email"></small>
+
+        <p class="carrito-total">Total a pagar <strong id="compra-total">$ 0</strong></p>
+        <div class="carrito-acciones">
+          <button type="button" class="btn btn-sm btn-secundario" id="btn-volver">Volver</button>
+          <button type="submit" class="btn btn-sm">Confirmar compra</button>
+        </div>
+      </form>
+
+      <!-- Paso 3: compra simulada -->
+      <div id="vista-gracias" class="vista-gracias" hidden>
+        <p class="gracias-icono" aria-hidden="true">🎉</p>
+        <h3>¡Gracias por tu compra!</h3>
+        <p id="gracias-texto"></p>
+        <!-- Botones para descargar los libros que ya tienen su PDF -->
+        <ul id="gracias-descargas" class="gracias-descargas"></ul>
+        <button type="button" class="btn btn-sm" id="btn-seguir">Seguir mirando</button>
+      </div>
+    </dialog>
+
+    <!-- Avisos cortos ("Se agregó al carrito") -->
+    <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+
+    <section id="resenas">
+      <h2>💛 Lo que dicen las familias</h2>
+      <div class="reviews">
+        <blockquote class="review">
+          <p>"Mi hija pide el cuento de la luna todas las noches. ¡Se duerme feliz!"</p>
+          <footer>— Carolina, mamá de Emma (4 años)</footer>
+        </blockquote>
+        <blockquote class="review">
+          <p>"Historias con valores y una voz muy dulce. Las ilustraciones son hermosas."</p>
+          <footer>— Diego, papá de Bruno (5 años)</footer>
+        </blockquote>
+        <blockquote class="review">
+          <p>"Lo uso en el aula para la hora del cuento y los chicos quedan encantados."</p>
+          <footer>— Seño Valeria, maestra de jardín</footer>
+        </blockquote>
+        <blockquote class="review">
+          <p>"Por fin un canal sin gritos ni apuro, que invita a imaginar."</p>
+          <footer>— Marcela, abuela de Tomás (3 años)</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2>📬 Escribinos</h2>
+      <p class="intro">¿Querés sugerir un cuento o hacer una consulta? ¡Te leemos!</p>
+
+      <!-- novalidate: la validación la hace script.js con mensajes propios -->
+      <form id="form-contacto" action="https://formspree.io/f/xjywdokv" method="POST" novalidate>
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required aria-describedby="error-nombre">
+        <small class="error" id="error-nombre"></small>
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required aria-describedby="error-email">
+        <small class="error" id="error-email"></small>
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Contanos qué cuento te gustaría escuchar..." required aria-describedby="error-mensaje"></textarea>
+        <small class="error" id="error-mensaje"></small>
+
+        <button type="submit" class="btn">Enviar mensaje ✨</button>
+        <p class="form-estado" id="form-estado" role="status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 El cofre de los Cuentos. Todos los derechos reservados.</p>
+    <p>🌙 Cuentos que hacen brillar grandes sueños 🌙</p>
+    <p><a href="https://youtube.com/@elcofredeloscuentos2" target="_blank" rel="noopener">▶ Visitá el canal en YouTube</a></p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1,
+    "titulo": "¡A pintar con Luna y Tomi!",
+    "descripcion": "Luna, Tomi y la magia del cofre en láminas listas para imprimir y pintar las veces que quieras.",
+    "paginas": 13,
+    "formato": "PDF A4",
+    "precio": 0,
+    "imagen": "pdf/pintar-luna-tomi.svg",
+    "archivo": "pdf/A-pintar-con-Luna-y-Tomi.pdf"
+  },
+  {
+    "id": 2,
+    "titulo": "¡A pintar con Luna y Tomi! 2",
+    "descripcion": "Nuevas aventuras de Luna y Tomi en láminas listas para imprimir y pintar las veces que quieras.",
+    "paginas": 10,
+    "formato": "PDF A4",
+    "precio": 0,
+    "imagen": "pdf/A-pintar-con-Luna-y-Tomi_2.svg",
+    "archivo": "pdf/A-pintar-con-Luna-y-Tomi_2.pdf"
+  },
+  {
+    "id": 3,
+    "titulo": "Las sombritas que tenían sueño",
+    "descripcion": "Dibujos tranquilos para colorear antes de dormir junto a las sombritas más dormilonas.",
+    "paginas": 10,
+    "formato": "PDF A4",
+    "precio": 2800,
+    "proximamente": true
+  }
+]
