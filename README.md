@@ -42,7 +42,7 @@ Sitio web de **El cofre de los Cuentos**, mi canal infantil de YouTube con histo
 | `pdf/` | Libros para pintar en PDF y sus portadas |
 
 ## 🔗 Sitio publicado
-👉 https://elenarocio.github.io/el-cofre-de-los-cuentos/
+👉 https://elenarocio.github.io/El-cofre-de-los-Cuentos/
 
 ## 💻 Repositorio
 👉 https://github.com/elenarocio/el-cofre-de-los-cuentos
