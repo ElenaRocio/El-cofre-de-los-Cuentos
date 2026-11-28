@@ -25,22 +25,6 @@ Sitio web de **El cofre de los Cuentos**, mi canal infantil de YouTube con histo
 - **JavaScript**: `fetch`, manipulación del DOM, eventos, `localStorage`.
 - **Formspree**: envío del formulario de contacto.
 
-## Accesibilidad y SEO
-- Textos `alt` en todas las imágenes.
-- Todo se puede usar con teclado: enlace "Saltar al contenido", foco visible, ventanas que se cierran con Escape.
-- Metaetiquetas de descripción, palabras clave, autora y Open Graph (para compartir el link).
-
-## Archivos
-| Archivo | Para qué sirve |
-| --- | --- |
-| `index.html` | Estructura de la página |
-| `styles.css` | Estilos |
-| `script.js` | Toda la interactividad |
-| `cuentos.json` | Datos de los cuentos |
-| `productos.json` | Datos de los libros para pintar |
-| `img/` | Banner, logo e imágenes de Luna y Tomi |
-| `pdf/` | Libros para pintar en PDF y sus portadas |
-
 ## 🔗 Sitio publicado
 👉 https://elenarocio.github.io/El-cofre-de-los-Cuentos/
 
@@ -48,7 +32,7 @@ Sitio web de **El cofre de los Cuentos**, mi canal infantil de YouTube con histo
 👉 https://github.com/elenarocio/el-cofre-de-los-cuentos
 
 ## 📺 Canal de YouTube
-👉 https://youtube.com/@elcofredeloscuentos2
+👉 https://www.youtube.com/@ElCofreDeLosCuentos2
 
 ## Autora
 Elena Rocio Caceres
